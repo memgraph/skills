@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 PLAIN = re.compile(r"^\d+\.\d+\.\d+$")
-MANIFESTS = [Path(".claude-plugin/plugin.json"), Path(".codex-plugin/plugin.json"), Path("plugin.json")]
+MANIFESTS = [Path(".claude-plugin/plugin.json"), Path(".codex-plugin/plugin.json"), Path(".cursor-plugin/plugin.json")]
 
 
 def get_json(url):
