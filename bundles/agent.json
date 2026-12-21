@@ -1,0 +1,19 @@
+{
+  "name": "agent",
+  "description": "Skills Memgraph Agent syncs",
+  "skills": [
+    "skills/memgraph/memgraph-cpp-query-modules",
+    "skills/memgraph/memgraph-cypher-syntax",
+    "skills/memgraph/memgraph-database-configuration",
+    "skills/memgraph/memgraph-graph-rag",
+    "skills/memgraph/memgraph-import-data",
+    "skills/memgraph/memgraph-indexes-and-constraints",
+    "skills/memgraph/memgraph-lab-write-gss",
+    "skills/memgraph/memgraph-mgconsole-cli",
+    "skills/memgraph/memgraph-model-graph-data",
+    "skills/memgraph/memgraph-python-query-modules",
+    "skills/memgraph/memgraph-run-mage-algorithms",
+    "skills/memgraph/memgraph-rust-query-modules",
+    "skills/memgraph/memgraph-start"
+  ]
+}

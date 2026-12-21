@@ -1,0 +1,12 @@
+{
+  "name": "lab",
+  "description": "Skills for the agent in Memgraph Lab",
+  "skills": [
+    "skills/memgraph/memgraph-cypher-syntax",
+    "skills/memgraph/memgraph-indexes-and-constraints",
+    "skills/memgraph/memgraph-lab-write-gss",
+    "skills/memgraph/memgraph-model-graph-data",
+    "skills/memgraph/memgraph-python-query-modules",
+    "skills/memgraph/memgraph-run-mage-algorithms"
+  ]
+}

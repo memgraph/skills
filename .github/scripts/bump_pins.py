@@ -4,8 +4,8 @@ Pins:
 - memgraph/memgraph-mage:X.Y.Z and memgraph/lab:X.Y.Z (Docker Hub), in skills
 - mcp-memgraph==X.Y.Z (PyPI), in the plugin manifests
 
-When any pin changes, the plugin's patch version is bumped too, so plugin users
-receive the update. Prints a Markdown summary of the changes.
+When any pin changes, the patch of the version all plugin manifests share is
+bumped too, so plugin users receive the update. Prints a Markdown summary of the changes.
 """
 
 import json
@@ -16,7 +16,28 @@ import urllib.request
 from pathlib import Path
 
 PLAIN = re.compile(r"^\d+\.\d+\.\d+$")
-MANIFESTS = [Path(".claude-plugin/plugin.json"), Path(".codex-plugin/plugin.json"), Path(".cursor-plugin/plugin.json")]
+MANIFEST_DIRS = (".claude-plugin", ".codex-plugin", ".cursor-plugin")
+VERSION = re.compile(r'"version": "(\d+)\.(\d+)\.(\d+)"')
+
+
+def manifests():
+    """Every plugin manifest: the memgraph plugin at the root, and one plugin per product folder."""
+    roots = [Path(".")] + sorted(p for p in Path("skills").iterdir() if p.is_dir())
+    return [root / d / "plugin.json" for root in roots for d in MANIFEST_DIRS if (root / d / "plugin.json").exists()]
+
+
+def bump_plugin_version():
+    """Bump the patch of the one version all manifests share. Returns the summary lines."""
+    found = manifests()
+    versions = {VERSION.search(m.read_text()).groups() for m in found}
+    if len(versions) != 1:
+        sys.exit(f"The plugin manifests don't share one version: {sorted('.'.join(v) for v in versions)}")
+    major, minor, patch = versions.pop()
+    bumped = f"{major}.{minor}.{int(patch) + 1}"
+    for manifest in found:
+        text = manifest.read_text()
+        manifest.write_text(VERSION.sub(f'"version": "{bumped}"', text, count=1))
+    return [f"- `{m}`: plugin version {major}.{minor}.{patch} → {bumped}" for m in found]
 
 
 def get_json(url):
@@ -61,16 +82,7 @@ def main():
         print("All pins are up to date.", file=sys.stderr)
         return
 
-    for manifest in MANIFESTS:
-        if not manifest.exists():
-            continue
-        text = manifest.read_text()
-        match = re.search(r'"version": "(\d+)\.(\d+)\.(\d+)"', text)
-        if match:
-            major, minor, patch = match.groups()
-            bumped = f"{major}.{minor}.{int(patch) + 1}"
-            manifest.write_text(text.replace(match.group(0), f'"version": "{bumped}"', 1))
-            changes.append(f"- `{manifest}`: plugin version {major}.{minor}.{patch} → {bumped}")
+    changes += bump_plugin_version()
 
     print("Bumps the version pins to the latest releases:\n")
     print("\n".join(sorted(set(changes))))
