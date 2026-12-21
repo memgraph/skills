@@ -1,6 +1,12 @@
 # Memgraph Skills
 
-A collection of Agent Skills for working with [Memgraph](https://memgraph.com) graph database, covering Cypher, data modeling, indexes, algorithms, query modules, visualization, and GraphRAG.
+Agent Skills for Memgraph's products, one folder per product:
+
+| Product | Folder | Plugin | Covers |
+|---------|--------|--------|--------|
+| [Memgraph](https://memgraph.com/docs) | [`skills/memgraph/`](skills/memgraph) | `memgraph` | The graph database, Memgraph Lab and MAGE: Cypher, data modeling, importing data, indexes, configuration, algorithms, query modules, visualization and GraphRAG |
+| [Memgraph Zero](https://memgraph.com/docs/memgraph-zero) | [`skills/zero/`](skills/zero) | `memgraph-zero` | MemGQL, the federated GQL query engine |
+| [Memgraph Lore](https://memgraph.com/docs/memgraph-lore) | [`skills/lore/`](skills/lore) | None | Skills for the agent inside Lore. None yet |
 
 ## Install
 
@@ -9,6 +15,7 @@ A collection of Agent Skills for working with [Memgraph](https://memgraph.com) g
 ```
 /plugin marketplace add memgraph/marketplace
 /plugin install memgraph@memgraph
+/plugin install memgraph-zero@memgraph
 ```
 
 ### With Codex
@@ -16,9 +23,10 @@ A collection of Agent Skills for working with [Memgraph](https://memgraph.com) g
 ```bash
 codex plugin marketplace add memgraph/marketplace
 codex plugin add memgraph@memgraph
+codex plugin add memgraph-zero@memgraph
 ```
 
-The plugin also adds the Memgraph docs MCP server and the Memgraph MCP server. [memgraph/marketplace](https://github.com/memgraph/marketplace) is the catalog of all Memgraph plugins.
+Install either plugin, or both. The `memgraph` plugin also adds the Memgraph docs MCP server and the Memgraph MCP server. [memgraph/marketplace](https://github.com/memgraph/marketplace) is the catalog of all Memgraph plugins.
 
 ### With any agent (Cursor, Codex, Claude Code, and others)
 
@@ -26,7 +34,7 @@ The plugin also adds the Memgraph docs MCP server and the Memgraph MCP server. [
 npx skills add memgraph/skills
 ```
 
-Add `--skill <name>` to install a single skill, or `--list` to see them all.
+This offers the skills of every product. Add `--skill <name>` to install a single skill, `--skill 'memgraph-zero-*'` for the Memgraph Zero skills only, or `--list` to see them all.
 
 ## Get started
 
@@ -48,7 +56,7 @@ Clone the repo and symlink skills into one of the locations Cursor scans.
 
 ```bash
 git clone https://github.com/memgraph/skills.git ~/.memgraph-skills
-ln -s ~/.memgraph-skills/skills/* ~/.cursor/skills-cursor/
+ln -s ~/.memgraph-skills/skills/memgraph/* ~/.cursor/skills-cursor/
 ```
 
 **Per-project** (available only in that project):
@@ -56,7 +64,7 @@ ln -s ~/.memgraph-skills/skills/* ~/.cursor/skills-cursor/
 ```bash
 git clone https://github.com/memgraph/skills.git ~/.memgraph-skills
 cd /path/to/your/project
-ln -s ~/.memgraph-skills/skills .cursor/skills
+ln -s ~/.memgraph-skills/skills/memgraph .cursor/skills
 ```
 
 ### With Claude Code (manual)
@@ -66,12 +74,16 @@ Clone the repo and symlink skills into one of the locations Claude Code scans.
 ```bash
 git clone https://github.com/memgraph/skills.git ~/.memgraph-skills
 cd /path/to/your/project
-ln -s ~/.memgraph-skills/skills .claude/skills
+ln -s ~/.memgraph-skills/skills/memgraph .claude/skills
 ```
+
+For the Memgraph Zero skills, link the folders in `skills/zero/` the same way.
 
 ## Skills
 
 Skills are contextual and auto-loaded based on your conversation. When a request matches a skill's triggers, the agent loads and applies the relevant skill.
+
+### Memgraph
 
 | Skill | Useful for |
 |-------|-----------|
@@ -90,12 +102,37 @@ Skills are contextual and auto-loaded based on your conversation. When a request
 | memgraph-rust-query-modules | Building custom query modules in Rust using the rsmgp-sys API |
 | memgraph-start | Getting started: running Memgraph and Lab in Docker, loading a sample dataset, and a first query and graph algorithm |
 
-## Skill Structure
+### Memgraph Zero
+
+| Skill | Useful for |
+|-------|-----------|
+| memgraph-zero-start | Getting started: running MemGQL next to Memgraph in Docker, connecting on Bolt port 7688, and the first GQL queries |
+
+### Memgraph Lore
+
+No skills yet. See [`skills/lore/`](skills/lore).
+
+## Repository structure
+
+```
+skills/
+├── memgraph/             # Memgraph skills, the memgraph plugin
+├── zero/                 # Memgraph Zero skills, the memgraph-zero plugin
+└── lore/                 # Memgraph Lore skills
+bundles/
+├── lab.json              # The skills Memgraph Lab takes
+├── lore.json             # The skills Memgraph Lore takes
+└── agent.json            # The skills Memgraph Agent takes
+```
+
+A skill lives in one product folder. A bundle lists the skills another Memgraph product takes, by path and from any product folder, so a skill that several products use is stored once.
+
+The `memgraph` plugin's manifests are in the repository root and point at `skills/memgraph/`. The `memgraph-zero` plugin's manifests are in `skills/zero/`. All manifests share one version.
 
 Each skill follows the [Agent Skills specification](https://agentskills.io/specification):
 
 ```
-skill-name/
+skills/<product>/<skill-name>/
 ├── SKILL.md              # Main skill instructions (required)
 └── references/           # Additional documentation (optional)
     └── REFERENCE.md      # Detailed API reference and examples
@@ -107,8 +144,11 @@ Skills are validated against the [Agent Skills specification](https://agentskill
 
 ```bash
 uv sync
-uv run skills-ref validate skills/<skill-directory>
+uv run skills-ref validate skills/<product>/<skill-directory>
+python3 .github/scripts/check_layout.py
 ```
+
+The second command checks that skill names are unique and match their folders, that each skill has a row in the tables above, that the bundles point at skills that exist, and that the plugin manifests share one version.
 
 ## Resources
 

@@ -1,0 +1,31 @@
+{
+  "name": "memgraph-zero",
+  "version": "1.3.0",
+  "description": "Skills for Memgraph Zero: MemGQL, the federated GQL query engine that queries data where it lives",
+  "author": {
+    "name": "Memgraph",
+    "url": "https://memgraph.com"
+  },
+  "homepage": "https://memgraph.com/docs/memgraph-zero",
+  "repository": "https://github.com/memgraph/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "memgraph",
+    "memgraph-zero",
+    "memgql",
+    "gql",
+    "federated-queries"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Memgraph Zero",
+    "shortDescription": "Query data where it lives with federated GQL",
+    "longDescription": "Skills for Memgraph Zero and MemGQL, the federated GQL query engine: getting started in Docker and running the first GQL queries.",
+    "developerName": "Memgraph",
+    "category": "Developer Tools",
+    "websiteURL": "https://memgraph.com",
+    "defaultPrompt": [
+      "Get started with Memgraph Zero"
+    ]
+  }
+}
