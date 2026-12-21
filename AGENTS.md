@@ -20,7 +20,8 @@ project, install the skills instead.
   runs.
 - `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`: the `memgraph`
   plugin, with every skill and the two MCP servers (Memgraph docs and
-  Memgraph). Keep their `version` equal.
+  Memgraph). `.cursor-plugin/plugin.json` is the same plugin for Cursor. Keep
+  the `version` equal in all three.
 - `.lab-plugin/`, `.lens-plugin/`, `.lore-plugin/`: skill sets for Memgraph
   Lab, Lens and Lore. Each lists its skills by path, so a new skill reaches
   those products only if you add it to their list.
@@ -36,8 +37,9 @@ project, install the skills instead.
 - Link to docs pages instead of copying long reference material that changes
   between releases.
 - A new skill gets a row in the README's skills table.
-- When a change should reach plugin users, bump the patch `version` in both
-  `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`.
+- When a change should reach plugin users, bump the patch `version` in
+  `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
+  `.cursor-plugin/plugin.json`.
 - Leave the Docker image tags and the `mcp-memgraph` pin to the weekly
   `bump-version-pins` workflow, which also bumps the plugin version.
 
